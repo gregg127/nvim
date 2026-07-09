@@ -116,9 +116,43 @@ That's it! `vim.pack` will install all the plugins from your config. Use
 `:lua vim.pack.update()` to fetch updates (`:write` applies updates, `:quit`
 cancels them).
 
+#### Configuration structure
+
+This config has been split out of the original single `init.lua` into small,
+focused modules:
+
+```
+init.lua                 -- entry point: leaders, then loads the modules below
+lua/
+├── config/
+│   ├── options.lua      -- editor options (vim.o / vim.opt)
+│   ├── keymaps.lua      -- general keymaps + diagnostics UI
+│   ├── autocmds.lua     -- autocommands (yank highlight + smart behaviours)
+│   ├── pack.lua         -- vim.pack build hooks (runs before plugins load)
+│   ├── health.lua       -- `:checkhealth config` — environment sanity checks
+│   └── util.lua         -- shared helpers (gh(), require_dir())
+└── plugins/             -- one file per feature area, auto-loaded
+    ├── ui.lua           -- gitsigns, which-key, colorscheme, mini.nvim, ...
+    ├── telescope.lua    -- fuzzy finder + its keymaps
+    ├── lsp.lua          -- language servers via Mason
+    ├── formatting.lua   -- conform.nvim
+    ├── completion.lua   -- blink.cmp + LuaSnip
+    ├── treesitter.lua   -- syntax, indentation, folds
+    ├── autopairs.lua    -- auto-close brackets/quotes
+    ├── indent_line.lua  -- indent guides (indent-blankline)
+    ├── lint.lua         -- async linting (nvim-lint)
+    └── neo-tree.lua     -- file explorer sidebar
+```
+
+`lua/config/util.lua` exposes `require_dir(dir, priority)`, which loads every
+`*.lua` file in a directory — the modules listed in `priority` first, then the
+rest alphabetically. Adding a plugin is as simple as dropping a new file into
+`lua/plugins/`; it is picked up on the next start with no `require` to wire up
+by hand.
+
 #### Read The Friendly Documentation
 
-Read through the `init.lua` file in your configuration folder for more
+Read through the files in `lua/config/` and `lua/plugins/` for more
 information about extending and exploring Neovim. That also includes
 examples of adding popularly requested plugins.
 
@@ -150,12 +184,12 @@ examples of adding popularly requested plugins.
 * What if I want to "uninstall" this configuration:
   * Remove your config directory and local data directory (for example,
     `~/.config/nvim` and `~/.local/share/nvim`).
-* Why is the kickstart `init.lua` a single file? Wouldn't it make sense to split it into multiple files?
-  * The main purpose of kickstart is to serve as a teaching tool and a reference
-    configuration that someone can easily use to `git clone` as a basis for their own.
-    As you progress in learning Neovim and Lua, you might consider splitting `init.lua`
-    into smaller parts. A fork of kickstart that does this while maintaining the
-    same functionality is available here:
+* Where did the single-file `init.lua` go?
+  * Upstream kickstart keeps everything in one `init.lua` as a teaching tool.
+    This config has been split into smaller modules under `lua/config/` and
+    `lua/plugins/` (see [Configuration structure](#configuration-structure)),
+    keeping the same functionality. The upstream single-file version and a
+    reference modular fork are still worth reading:
     * [kickstart-modular.nvim](https://github.com/dam9000/kickstart-modular.nvim)
   * Discussions on this topic can be found here:
     * [Restructure the configuration](https://github.com/nvim-lua/kickstart.nvim/issues/218)

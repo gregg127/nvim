@@ -3,8 +3,10 @@
 vim.pack.add { 'https://github.com/mfussenegger/nvim-lint' }
 
 local lint = require 'lint'
+-- Linters are installed by Mason (see plugins/lsp.lua `ensure_installed`).
 lint.linters_by_ft = {
-  markdown = { 'markdownlint' }, -- Make sure to install `markdownlint` via mason / npm
+  markdown = { 'markdownlint' },
+  make = { 'checkmake' }, -- Makefile linter
 }
 
 -- To allow other plugins to add linters to require('lint').linters_by_ft,
