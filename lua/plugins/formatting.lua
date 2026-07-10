@@ -48,6 +48,7 @@ require('conform').setup {
     zsh = { 'beautysh' },
 
     -- Misc.
+    dockerfile = { 'dockerfmt' },
     tex = { 'tex-fmt' },
     nginx = { 'nginxfmt' },
   },

@@ -113,10 +113,16 @@ vim.list_extend(ensure_installed, {
   'black', -- Python formatter
   'isort', -- Python import sorter
   'beautysh', -- Shell formatter
+  'dockerfmt', -- Dockerfile formatter (used by conform)
   'tex-fmt', -- LaTeX formatter
   'nginx-config-formatter', -- nginx config formatter
   'markdownlint', -- Markdown linter (used by nvim-lint in plugins/lint.lua)
+  'hadolint', -- Dockerfile linter (used by nvim-lint)
   'checkmake', -- Makefile linter
+  'eslint_d', -- JS/TS linter daemon (used by nvim-lint)
+  'jsonlint', -- JSON linter (used by nvim-lint)
+  -- Note: the `bash` and `tidy` nvim-lint linters use the system binaries
+  -- (/bin/bash, /usr/bin/tidy on macOS), so they are not installed by Mason.
 })
 require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 

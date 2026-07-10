@@ -27,3 +27,10 @@ require('blink.cmp').setup {
   fuzzy = { implementation = 'lua' },
   signature = { enabled = true },
 }
+
+-- Advertise blink's completion capabilities to every LSP server. Registered
+-- globally via the '*' config so it applies no matter the module load order:
+-- blink loads after plugins/lsp.lua, so servers can't read this at their own
+-- load time. Without it, auto-import (additionalTextEdits) and server snippets
+-- silently degrade. See `:help vim.lsp.config`.
+vim.lsp.config('*', { capabilities = require('blink.cmp').get_lsp_capabilities() })

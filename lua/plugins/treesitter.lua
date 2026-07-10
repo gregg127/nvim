@@ -12,6 +12,9 @@ require('nvim-treesitter').install { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc
 ---@param buf integer
 ---@param language string
 local function try_attach(buf, language)
+  -- The auto-install path runs this in an async callback, by which point the
+  -- buffer may have been deleted (:bd) while the parser downloaded.
+  if not vim.api.nvim_buf_is_valid(buf) then return end
   if not vim.treesitter.language.add(language) then return end
   vim.treesitter.start(buf, language)
 
@@ -20,11 +23,12 @@ local function try_attach(buf, language)
   -- vim.wo.foldmethod = 'expr'
 
   -- Use treesitter indentation when the parser provides an indents query.
-  if vim.treesitter.query.get(language, 'indents') ~= nil then vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()" end
+  if vim.treesitter.query.get(language, 'indents') ~= nil then vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()" end
 end
 
 local available_parsers = require('nvim-treesitter').get_available()
 vim.api.nvim_create_autocmd('FileType', {
+  group = vim.api.nvim_create_augroup('config-treesitter', { clear = true }),
   callback = function(args)
     local buf, filetype = args.buf, args.match
     local language = vim.treesitter.language.get_lang(filetype)

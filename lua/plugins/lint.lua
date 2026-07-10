@@ -6,7 +6,15 @@ local lint = require 'lint'
 -- Linters are installed by Mason (see plugins/lsp.lua `ensure_installed`).
 lint.linters_by_ft = {
   markdown = { 'markdownlint' },
-  make = { 'checkmake' }, -- Makefile linter
+  make = { 'checkmake' },
+  dockerfile = { 'hadolint' },
+  sh = { 'bash' },
+  json = { 'jsonlint' },
+  html = { 'tidy' },
+  javascript = { 'eslint_d' },
+  javascriptreact = { 'eslint_d' },
+  typescript = { 'eslint_d' },
+  typescriptreact = { 'eslint_d' },
 }
 
 -- To allow other plugins to add linters to require('lint').linters_by_ft,
@@ -18,11 +26,8 @@ lint.linters_by_ft = {
 -- which will cause errors unless these tools are available:
 -- {
 --   clojure = { "clj-kondo" },
---   dockerfile = { "hadolint" },
 --   inko = { "inko" },
 --   janet = { "janet" },
---   json = { "jsonlint" },
---   markdown = { "vale" },
 --   rst = { "vale" },
 --   ruby = { "ruby" },
 --   terraform = { "tflint" },
@@ -50,6 +55,18 @@ vim.api.nvim_create_autocmd({ 'BufEnter', 'BufWritePost', 'InsertLeave' }, {
     -- Only run the linter in buffers that you can modify in order to
     -- avoid superfluous noise, notably within the handy LSP pop-ups that
     -- describe the hovered symbol using Markdown.
-    if vim.bo.modifiable then lint.try_lint() end
+    if not vim.bo.modifiable then return end
+
+    -- Only run linters whose executable is actually installed, so a
+    -- missing tool (e.g. not yet installed by Mason) doesn't raise ENOENT.
+    local available = {}
+    for _, name in ipairs(lint.linters_by_ft[vim.bo.filetype] or {}) do
+      local linter = lint.linters[name]
+      if type(linter) == 'function' then linter = linter() end
+      local cmd = linter and linter.cmd
+      if type(cmd) == 'function' then cmd = cmd() end
+      if cmd and vim.fn.executable(cmd) == 1 then table.insert(available, name) end
+    end
+    if #available > 0 then lint.try_lint(available) end
   end,
 })
