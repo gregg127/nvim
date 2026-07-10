@@ -116,7 +116,6 @@ vim.list_extend(ensure_installed, {
   'dockerfmt', -- Dockerfile formatter (used by conform)
   'tex-fmt', -- LaTeX formatter
   'nginx-config-formatter', -- nginx config formatter
-  'markdownlint', -- Markdown linter (used by nvim-lint in plugins/lint.lua)
   'hadolint', -- Dockerfile linter (used by nvim-lint)
   'checkmake', -- Makefile linter
   'eslint_d', -- JS/TS linter daemon (used by nvim-lint)

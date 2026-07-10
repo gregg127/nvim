@@ -5,7 +5,6 @@ vim.pack.add { 'https://github.com/mfussenegger/nvim-lint' }
 local lint = require 'lint'
 -- Linters are installed by Mason (see plugins/lsp.lua `ensure_installed`).
 lint.linters_by_ft = {
-  markdown = { 'markdownlint' },
   make = { 'checkmake' },
   dockerfile = { 'hadolint' },
   sh = { 'bash' },

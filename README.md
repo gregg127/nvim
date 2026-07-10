@@ -19,12 +19,10 @@ External Requirements:
   - If you want to write Golang, you will need `go`
   - etc.
 
-<details><summary>Ubuntu Install Steps</summary>
+#### Ubuntu Install Steps
 
 ```
 sudo add-apt-repository ppa:neovim-ppa/unstable -y
 sudo apt update
 sudo apt install make gcc ripgrep fd-find tree-sitter-cli unzip git xclip neovim
 ```
-
-</details>
