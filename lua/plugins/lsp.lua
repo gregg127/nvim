@@ -58,7 +58,6 @@ local servers = {
   -- rust_analyzer = {},
   -- ts_ls = {},
 
-  gopls = {}, -- Go
   texlab = {}, -- LaTeX
   html = {}, -- HTML (vscode-html-language-server)
   pylsp = {}, -- Python (python-lsp-server)
