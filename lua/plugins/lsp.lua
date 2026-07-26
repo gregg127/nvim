@@ -56,8 +56,8 @@ local servers = {
   -- Add more servers here; each one is auto-installed by Mason and enabled.
   -- clangd = {},
   -- rust_analyzer = {},
-  -- ts_ls = {},
 
+  ts_ls = {},
   texlab = {}, -- LaTeX
   html = {}, -- HTML (vscode-html-language-server)
   pylsp = {}, -- Python (python-lsp-server)
