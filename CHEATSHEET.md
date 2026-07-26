@@ -50,12 +50,16 @@ to move around the line **vertically**:
   - press `;` to go even further backwards
   - press `,` to go step back
 
+## How to navigate semantically?
+
 to jump and semantic navigation:
 
 - `Ctrl + O` - jump backward
 - `Ctrl + I ` - jump forward
-- `gd` - go to definition
-- `gf` - go to file in an import
+- `grd` - go to definition
+- `grt` - go to type definition
+- `grr` - go to references (see where variable/function/else is used)
+- `grn` - rename object
 
 ## How to manipulate text?
 
@@ -133,4 +137,3 @@ Example `:! tree .`
 
 Type `:r` to open **retrieve** command and add **file name** or **external command** to put the output below the cursor
 Example `:r !ls`
-
