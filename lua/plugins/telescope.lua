@@ -15,6 +15,30 @@ vim.pack.add(plugins)
 
 -- See `:help telescope.setup()`.
 require('telescope').setup {
+  defaults = {
+    -- Arguments passed to `rg` for live_grep/grep_string.
+    -- The trailing flags mirror telescope's defaults; `--hidden` adds
+    -- dotfiles and the `--glob` excludes keep `.git/` out of results.
+    vimgrep_arguments = {
+      'rg',
+      '--color=never',
+      '--no-heading',
+      '--with-filename',
+      '--line-number',
+      '--column',
+      '--smart-case',
+      '--hidden',
+      '--glob=!**/.git/*',
+    },
+    -- Paths matching these Lua patterns are hidden from every picker.
+    file_ignore_patterns = {
+      'node_modules/',
+      'build/',
+      'dist/',
+      'yarn%.lock',
+      'package%-lock%.json',
+    },
+  },
   pickers = {
     find_files = {
       -- Include hidden files but keep `.git/`
