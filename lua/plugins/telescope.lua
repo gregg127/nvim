@@ -15,6 +15,25 @@ vim.pack.add(plugins)
 
 -- See `:help telescope.setup()`.
 require('telescope').setup {
+  pickers = {
+    find_files = {
+      -- Include hidden files but keep `.git/`
+      -- and other directories/files out of the results.
+      find_command = {
+        'rg',
+        '--files',
+        '--hidden',
+        '--follow',
+        '--glob=!**/.git/*',
+        '--glob=!**/.idea/*',
+        '--glob=!**/.vscode/*',
+        '--glob=!**/build/*',
+        '--glob=!**/dist/*',
+        '--glob=!**/yarn.lock',
+        '--glob=!**/package-lock.json',
+      },
+    },
+  },
   extensions = {
     ['ui-select'] = { require('telescope.themes').get_dropdown() },
   },
