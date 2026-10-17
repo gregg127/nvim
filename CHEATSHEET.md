@@ -130,6 +130,12 @@ To delete the comment or any Visual Block:
 - `Ctrl + w + q` - close window
 - `Ctrl + w + o` - close other windows
 
+## How to see git blame?
+
+- `Space + t + b` - toggle inline blame at the end of the current line
+- `Space + h + b` - show blame of the current line in a popup
+- `Space + h + B` - show blame for the whole file in a side window
+
 ## Tricks
 
 Type `:!` and add external command to execute
